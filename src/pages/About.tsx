@@ -1,7 +1,6 @@
 import { AnimatedHeadline } from '../components/AnimatedHeadline';
 import { BlueAsterisk, SparkleStar } from '../components/BrandMark';
 import { ActionButton } from '../components/Button';
-import { SectionIndicator } from '../components/SectionIndicator';
 import { agencyInfo } from '../data/agency';
 
 const studioDifferentiators = [
@@ -49,11 +48,7 @@ export function About() {
     <div>
       {/* Top Two-Column Editorial Hero */}
       <section className="pt-10 sm:pt-14 lg:pt-16 pb-16 lg:pb-20 relative overflow-hidden">
-        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="flex items-start gap-6 lg:gap-10">
-            <SectionIndicator active="01" className="pt-12 shrink-0" />
-
-            <div className="flex-1 space-y-12">
+        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
               {/* Centered Editorial Intro */}
               <div className="max-w-2xl mx-auto text-center space-y-5 pt-2">
                 <AnimatedHeadline
@@ -136,18 +131,12 @@ export function About() {
                   </div>
                 ))}
               </div>
-            </div>
-          </div>
         </div>
       </section>
 
       {/* Our Story & Our Vision */}
       <section id="our-journey" className="py-16 sm:py-20 border-t border-[#E5E7EB] bg-[#F8F9FC]/60">
-        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="flex items-start gap-6 lg:gap-10">
-            <SectionIndicator active="02" className="pt-2 shrink-0" />
-
-            <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
               <div className="lg:col-span-6 space-y-4">
                 <span className="text-[11px] font-semibold uppercase tracking-widest text-[#215BFF]">
                   Our Story
@@ -177,8 +166,6 @@ export function About() {
                   Every project is treated like a flagship release—no bloated templates, no generic layouts, and no shortcuts on user experience.
                 </p>
               </div>
-            </div>
-          </div>
         </div>
       </section>
 

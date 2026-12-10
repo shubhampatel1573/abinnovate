@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Copy, Mail } from 'lucide-react';
 import { AnimatedHeadline } from '../components/AnimatedHeadline';
 import { BlueAsterisk } from '../components/BrandMark';
-import { SectionIndicator } from '../components/SectionIndicator';
 import { agencyInfo } from '../data/agency';
 
 interface QuoteState {
@@ -190,15 +189,7 @@ export function GetQuote() {
 
   return (
     <section className="pt-10 sm:pt-14 lg:pt-16 pb-20 lg:pb-28 overflow-hidden">
-      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="flex items-start gap-6 lg:gap-10">
-          <SectionIndicator
-            active={`0${step}`}
-            items={['01', '02', '03', '04']}
-            className="pt-10 shrink-0"
-          />
-
-          <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Left Intro + Progress Summary */}
             <div className="lg:col-span-5 space-y-6">
               <AnimatedHeadline
@@ -588,8 +579,6 @@ export function GetQuote() {
                 )}
               </form>
             </div>
-          </div>
-        </div>
       </div>
     </section>
   );

@@ -7,10 +7,7 @@ export const agencyInfo = {
   location: 'Ahmedabad, Gujarat',
   availabilityNote: 'Taking on select web, mobile, SaaS & AI projects',
   socials: [
-    { label: 'LinkedIn', handle: 'AB Innovate', href: 'https://www.linkedin.com' },
-    { label: 'Instagram', handle: '@abinnovate.in', href: 'https://www.instagram.com' },
-    { label: 'GitHub', handle: 'abinnovate', href: 'https://github.com' },
-    { label: 'X / Twitter', handle: '@abinnovate', href: 'https://x.com' },
+    { label: 'LinkedIn', handle: 'AB Innovate', href: 'https://www.linkedin.com/company/abinnovate' },
   ],
   // Strictly non-numeric brand statements (no unverified counts/percentages)
   aboutPillars: [
@@ -32,7 +29,7 @@ export const agencyInfo = {
     'TypeScript',
     'Next.js',
     'Node.js',
-    'Google Gemini AI',
+    'PHP',
     'Tailwind CSS',
     'Figma',
   ],

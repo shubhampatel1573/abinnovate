@@ -1,6 +1,5 @@
 import { AnimatedHeadline } from '../components/AnimatedHeadline';
 import { ActionButton } from '../components/Button';
-import { SectionIndicator } from '../components/SectionIndicator';
 import { ServiceItem } from '../components/ServiceItem';
 import { servicesData } from '../data/services';
 
@@ -9,11 +8,7 @@ export function Services() {
     <div>
       {/* Main Two-Column Editorial Services Layout matching reference */}
       <section className="pt-10 sm:pt-14 lg:pt-16 pb-16 lg:pb-24">
-        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="flex items-start gap-6 lg:gap-10">
-            <SectionIndicator active="01" className="pt-10 shrink-0" />
-
-            <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
               {/* Left Sticky Column */}
               <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
                 <AnimatedHeadline
@@ -51,8 +46,6 @@ export function Services() {
                   ))}
                 </div>
               </div>
-            </div>
-          </div>
         </div>
       </section>
 

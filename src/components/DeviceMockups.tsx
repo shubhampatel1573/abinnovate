@@ -1,11 +1,9 @@
 import { useState } from 'react';
 import {
+  Briefcase,
   CheckCircle2,
-  Compass,
-  Disc3,
   FileSearch,
-  Pause,
-  Play,
+  Globe,
   Sparkles,
   Ticket,
 } from 'lucide-react';
@@ -42,6 +40,80 @@ export function ProjectDeviceHeroMockup({ project }: ProjectDeviceHeroMockupProp
           </div>
 
           {/* Screen Content Customized per Project */}
+          {project.slug === 'praxes' && (
+            <div className="p-5 sm:p-6 bg-[#111111] praxes-stripes text-white min-h-[250px] flex flex-col justify-between">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] uppercase tracking-widest text-white/60">
+                  Annual Tech &amp; Cultural Fest
+                </span>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#215BFF] text-[10px] font-medium">
+                  Registrations Open
+                </span>
+              </div>
+              <div className="my-4 space-y-2">
+                <h3 className="text-2xl font-bold tracking-tight">PRAXES</h3>
+                <p className="text-[11px] text-white/75 max-w-xs">
+                  Hackathons, design sprints, cultural nights, and instant team pass verification in one unified portal.
+                </p>
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                {['Hackathon', 'Design Sprint', 'Pro Night'].map((track) => (
+                  <div
+                    key={track}
+                    className="rounded-lg border border-white/15 bg-white/5 p-2.5 text-[10px] flex items-center gap-1.5"
+                  >
+                    <Ticket className="w-3 h-3 text-[#215BFF]" />
+                    <span>{track}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {project.slug === 'hireboost-workspace' && (
+            <div className="p-5 sm:p-6 bg-white grid grid-cols-12 gap-4 items-center min-h-[250px]">
+              <div className="col-span-7 space-y-3">
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-medium text-[#215BFF] bg-[#215BFF]/8 px-2.5 py-1 rounded-full">
+                  <Briefcase className="w-3 h-3" />
+                  <span>USA &amp; Canada Market</span>
+                </span>
+                <h3 className="text-lg sm:text-xl font-bold text-[#111111] leading-tight">
+                  Career &amp; Digital Consulting
+                </h3>
+                <p className="text-[11px] text-[#666666] leading-relaxed">
+                  ATS-optimized resumes, executive cover letters, LinkedIn optimization, SEO, web development &amp; IT consulting.
+                </p>
+                <div className="flex items-center gap-2 pt-1">
+                  <span className="px-3 py-1.5 rounded-full bg-[#215BFF] text-white text-[10px] font-medium">
+                    Career Services
+                  </span>
+                  <span className="px-3 py-1.5 rounded-full border border-[#E5E7EB] text-[#111111] text-[10px] font-medium">
+                    IT &amp; SEO
+                  </span>
+                </div>
+              </div>
+
+              <div className="col-span-5 space-y-2.5">
+                <div className="rounded-xl bg-[#F8F9FC] border border-[#E5E7EB] p-3 space-y-1.5">
+                  <div className="flex items-center gap-2 text-[#215BFF]">
+                    <FileSearch className="w-4 h-4" />
+                    <span className="text-[11px] font-semibold text-[#111111]">ATS Optimization</span>
+                  </div>
+                  <p className="text-[10px] text-[#666666]">North American hiring standards</p>
+                </div>
+                <div className="rounded-xl bg-[#111111] text-white p-3 space-y-1 shadow-md">
+                  <div className="flex items-center gap-1.5 text-[#60A5FA]">
+                    <Globe className="w-3.5 h-3.5" />
+                    <span className="text-[10px] uppercase tracking-wider">Digital &amp; IT</span>
+                  </div>
+                  <p className="text-[11px] font-medium leading-snug">
+                    Web, SEO &amp; IT Consulting
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
           {project.slug === 'careerlens-ai' && (
             <div className="p-5 sm:p-6 bg-white grid grid-cols-12 gap-4 items-center min-h-[250px]">
               <div className="col-span-7 space-y-3">
@@ -86,119 +158,6 @@ export function ProjectDeviceHeroMockup({ project }: ProjectDeviceHeroMockupProp
               </div>
             </div>
           )}
-
-          {project.slug === 'praxes' && (
-            <div className="p-5 sm:p-6 bg-[#111111] praxes-stripes text-white min-h-[250px] flex flex-col justify-between">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] uppercase tracking-widest text-white/60">
-                  Annual Tech &amp; Cultural Fest
-                </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#215BFF] text-[10px] font-medium">
-                  Registrations Open
-                </span>
-              </div>
-              <div className="my-4 space-y-2">
-                <h3 className="text-2xl font-bold tracking-tight">PRAXES</h3>
-                <p className="text-[11px] text-white/75 max-w-xs">
-                  Hackathons, design sprints, cultural nights, and instant team pass verification in one unified portal.
-                </p>
-              </div>
-              <div className="grid grid-cols-3 gap-2">
-                {['Hackathon', 'Design Sprint', 'Pro Night'].map((track) => (
-                  <div
-                    key={track}
-                    className="rounded-lg border border-white/15 bg-white/5 p-2.5 text-[10px] flex items-center gap-1.5"
-                  >
-                    <Ticket className="w-3 h-3 text-[#215BFF]" />
-                    <span>{track}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {project.slug === 'wanderlust' && (
-            <div className="relative min-h-[250px] bg-[#0F172A] text-white overflow-hidden">
-              {project.heroImage && (
-                <img
-                  src={project.heroImage}
-                  alt="Wanderlust Canyon Stays"
-                  className="absolute inset-0 w-full h-full object-cover opacity-85"
-                />
-              )}
-              <div className="absolute inset-0 bg-gradient-to-r from-[#0F172A]/90 via-[#0F172A]/50 to-transparent" />
-              <div className="relative z-10 p-6 flex flex-col justify-between min-h-[250px]">
-                <div className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-white/80">
-                  <Compass className="w-3.5 h-3.5 text-[#60A5FA]" />
-                  <span>Curated Stays</span>
-                </div>
-                <div className="max-w-[260px] space-y-2">
-                  <h3 className="text-xl font-semibold leading-tight">
-                    Discover Your Next Destination
-                  </h3>
-                  <p className="text-[11px] text-white/80">
-                    Handpicked desert retreats, mountain cabins, and coastal architecture.
-                  </p>
-                </div>
-                <div className="flex gap-2">
-                  <span className="px-3 py-1 rounded-full bg-white text-[#111111] text-[10px] font-medium">
-                    Explore Stays
-                  </span>
-                  <span className="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-white text-[10px]">
-                    Host a Place
-                  </span>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {project.slug === 'spotify-clone' && (
-            <div className="p-5 sm:p-6 bg-[#111111] text-white min-h-[250px] flex flex-col justify-between">
-              <div className="grid grid-cols-12 gap-4 items-center">
-                <div className="col-span-4 space-y-2 border-r border-white/10 pr-3">
-                  <p className="text-[10px] uppercase tracking-widest text-white/50">Library</p>
-                  {['Studio Focus', 'Indie Drive', 'Midnight Synth', 'Acoustic'].map((pl, idx) => (
-                    <div
-                      key={pl}
-                      className={`text-[11px] py-1 px-2 rounded ${
-                        idx === 0 ? 'bg-[#215BFF] text-white' : 'text-white/70'
-                      }`}
-                    >
-                      {pl}
-                    </div>
-                  ))}
-                </div>
-                <div className="col-span-8 space-y-3">
-                  <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-[#215BFF] to-[#60A5FA] flex items-center justify-center">
-                      <Disc3 className="w-6 h-6 text-white" />
-                    </div>
-                    <div>
-                      <p className="text-[10px] text-white/60 uppercase">Playlist</p>
-                      <h3 className="text-base font-semibold">Studio Focus Mix</h3>
-                    </div>
-                  </div>
-                  <div className="space-y-1.5 text-[11px] text-white/75">
-                    <div className="flex justify-between py-1 border-b border-white/10">
-                      <span>01. Electric Horizon</span>
-                      <span>3:42</span>
-                    </div>
-                    <div className="flex justify-between py-1 border-b border-white/10">
-                      <span>02. Minimalist Pulse</span>
-                      <span>4:10</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px]">
-                <span className="text-white/80">Now Playing • Electric Horizon</span>
-                <span className="w-7 h-7 rounded-full bg-white text-[#111111] inline-flex items-center justify-center">
-                  <Play className="w-3 h-3 fill-current ml-0.5" />
-                </span>
-              </div>
-            </div>
-          )}
         </div>
 
         {/* Sleek Laptop Base */}
@@ -212,7 +171,6 @@ export function ProjectDeviceHeroMockup({ project }: ProjectDeviceHeroMockupProp
 
 export function InteractiveCaseStudyShowcase({ project }: { project: ProjectCaseStudy }) {
   const [activeTab, setActiveTab] = useState(0);
-  const [isPlayingPreview, setIsPlayingPreview] = useState(false);
   const currentTab = project.previewTabs[activeTab] ?? project.previewTabs[0];
 
   return (
@@ -279,29 +237,6 @@ export function InteractiveCaseStudyShowcase({ project }: { project: ProjectCase
               </div>
             ))}
           </div>
-
-          {project.slug === 'spotify-clone' && (
-            <div className="rounded-xl bg-[#111111] text-white p-4 flex items-center justify-between">
-              <div>
-                <p className="text-[11px] text-white/60">Interactive Player State</p>
-                <p className="text-[13px] font-medium">
-                  {isPlayingPreview ? 'Playing: Electric Horizon (Web UI)' : 'Paused: Electric Horizon'}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsPlayingPreview((prev) => !prev)}
-                className="w-9 h-9 rounded-full bg-[#215BFF] text-white inline-flex items-center justify-center hover:bg-[#1A4AD9] transition-colors cursor-pointer"
-                aria-label={isPlayingPreview ? 'Pause preview' : 'Play preview'}
-              >
-                {isPlayingPreview ? (
-                  <Pause className="w-4 h-4" />
-                ) : (
-                  <Play className="w-4 h-4 ml-0.5" />
-                )}
-              </button>
-            </div>
-          )}
         </div>
 
         {/* Companion Mobile Viewport */}

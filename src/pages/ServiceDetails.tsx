@@ -2,7 +2,6 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { AnimatedHeadline } from '../components/AnimatedHeadline';
 import { ActionButton } from '../components/Button';
-import { SectionIndicator } from '../components/SectionIndicator';
 import { servicesData } from '../data/services';
 import { NotFound } from './NotFound';
 
@@ -19,11 +18,7 @@ export function ServiceDetails() {
   return (
     <div>
       <section className="pt-10 sm:pt-14 pb-16 lg:pb-20">
-        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="flex items-start gap-6 lg:gap-10">
-            <SectionIndicator active={service.number} items={['01', '02', '03', '04', '05', '06']} className="pt-12 shrink-0" />
-
-            <div className="flex-1 space-y-12">
+        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
               <div className="space-y-6">
                 <Link
                   to="/services"
@@ -130,8 +125,6 @@ export function ServiceDetails() {
                   ))}
                 </div>
               </div>
-            </div>
-          </div>
         </div>
       </section>
     </div>

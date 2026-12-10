@@ -5,7 +5,6 @@ import {
   InteractiveCaseStudyShowcase,
   ProjectDeviceHeroMockup,
 } from '../components/DeviceMockups';
-import { SectionIndicator } from '../components/SectionIndicator';
 import { projectsData } from '../data/projects';
 import { NotFound } from './NotFound';
 
@@ -23,14 +22,14 @@ export function ProjectDetails() {
     if (project.accentWord && project.title.endsWith(project.accentWord)) {
       const base = project.title.slice(0, -project.accentWord.length);
       return (
-        <h1 className="text-[42px] sm:text-[54px] lg:text-[62px] font-bold tracking-tight text-[#111111] leading-[1.05]">
+        <h1 className="text-[42px] sm:text-[54px] lg:text-[62px] font-bold tracking-tight text-[#111111] leading-[1.04]">
           {base}
           <span className="text-[#215BFF]">{project.accentWord}</span>
         </h1>
       );
     }
     return (
-      <h1 className="text-[42px] sm:text-[54px] lg:text-[62px] font-bold tracking-tight text-[#111111] leading-[1.05]">
+      <h1 className="text-[42px] sm:text-[54px] lg:text-[62px] font-bold tracking-tight text-[#111111] leading-[1.04]">
         {project.title}
       </h1>
     );
@@ -38,67 +37,59 @@ export function ProjectDetails() {
 
   return (
     <div>
-      {/* Case Study Hero matching bottom-left CareerLens AI mockup */}
+      {/* Case Study Hero */}
       <section className="pt-10 sm:pt-14 pb-16 lg:pb-20 overflow-hidden">
-        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="flex items-start gap-6 lg:gap-10">
-            <SectionIndicator
-              active={project.number}
-              items={['01', '02', '03', '04']}
-              className="pt-16 shrink-0"
-            />
+        <div className="max-w-[1240px] mx-auto px-7 sm:px-12 lg:px-20 xl:px-28 space-y-8">
+          <Link
+            to="/projects"
+            className="inline-flex items-center gap-2 text-[12px] font-medium text-[#666666] hover:text-[#215BFF] transition-colors"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back to Projects</span>
+          </Link>
 
-            <div className="flex-1 space-y-8">
-              <Link
-                to="/projects"
-                className="inline-flex items-center gap-2 text-[12px] font-medium text-[#666666] hover:text-[#215BFF] transition-colors"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Back to Projects</span>
-              </Link>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+            {/* Left Copy */}
+            <div className="lg:col-span-5 space-y-5">
+              <span className="inline-block text-[11px] font-semibold uppercase tracking-widest text-[#215BFF]">
+                {project.number} / {project.category}
+              </span>
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-                {/* Left Copy */}
-                <div className="lg:col-span-5 space-y-5">
-                  <span className="inline-block text-[11px] font-semibold uppercase tracking-widest text-[#215BFF]">
-                    {project.category}
-                  </span>
+              {renderTitle()}
 
-                  {renderTitle()}
+              <p className="text-[15px] sm:text-[17px] font-medium text-[#111111] leading-snug">
+                {project.subtitle}
+              </p>
 
-                  <p className="text-[15px] sm:text-[17px] font-medium text-[#111111]">
-                    {project.subtitle}
-                  </p>
+              <p className="text-[13px] sm:text-[14px] leading-relaxed text-[#666666] max-w-md">
+                {project.shortDescription}
+              </p>
 
-                  <p className="text-[13px] sm:text-[14px] leading-relaxed text-[#666666] max-w-md">
-                    {project.shortDescription}
-                  </p>
-
-                  <div className="flex flex-wrap items-center gap-5 pt-2">
-                    <ActionButton href="#live-preview" variant="black" icon="right">
-                      Interactive Demo
-                    </ActionButton>
-                    <ActionButton href="#case-study-details" variant="link" icon="down">
-                      View Case Study
-                    </ActionButton>
-                  </div>
-                </div>
-
-                {/* Right Laptop Mockup + Blue Asterisk */}
-                <div className="lg:col-span-7">
-                  <ProjectDeviceHeroMockup project={project} />
-                </div>
+              <div className="flex flex-wrap items-center gap-5 pt-2">
+                {/* Interactive Demo button commented out until live demos are ready to link
+                <ActionButton href="#live-preview" variant="black" icon="right">
+                  Interactive Demo
+                </ActionButton>
+                */}
+                <ActionButton href="#case-study-details" variant="link" icon="down">
+                  View Case Study
+                </ActionButton>
               </div>
+            </div>
+
+            {/* Right Laptop Mockup + Blue Asterisk */}
+            <div className="lg:col-span-7">
+              <ProjectDeviceHeroMockup project={project} />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Editorial Case Study Breakdown */}
+      {/* Editorial Case Study Breakdown aligned with studio flow */}
       <section id="case-study-details" className="py-16 sm:py-20 border-t border-[#E5E7EB]">
-        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12 space-y-16">
-          {/* Overview + Tech Stack */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+        <div className="max-w-[1240px] mx-auto px-7 sm:px-12 lg:px-20 xl:px-28 space-y-16 sm:space-y-20">
+          {/* Project Overview + Technology Stack */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             <div className="lg:col-span-7 space-y-4">
               <span className="text-[11px] font-semibold uppercase tracking-widest text-[#215BFF]">
                 Project Overview
@@ -106,9 +97,18 @@ export function ProjectDetails() {
               <h2 className="editorial-sub-headline text-[34px] sm:text-[42px]">
                 Turning complexity into clarity.
               </h2>
-              <p className="text-[14px] sm:text-[15px] text-[#333333] leading-relaxed">
-                {project.overview}
-              </p>
+              <div className="space-y-4 pt-1">
+                {project.overview.map((paragraph, idx) => (
+                  <p
+                    key={idx}
+                    className={`text-[14px] sm:text-[15px] leading-relaxed ${
+                      idx === 0 ? 'text-[#333333]' : 'text-[#666666]'
+                    }`}
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
             </div>
 
             <div className="lg:col-span-5 rounded-2xl border border-[#E5E7EB] bg-[#F8F9FC] p-6 sm:p-7 space-y-4">
@@ -128,9 +128,9 @@ export function ProjectDetails() {
             </div>
           </div>
 
-          {/* Problem Statement & Our Solution */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-[#E5E7EB]">
-            <div className="rounded-2xl border border-[#E5E7EB] p-7 space-y-3 bg-white">
+          {/* Problem Statement & Our Solution — hairline editorial split */}
+          <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-[#E5E7EB]">
+            <div className="p-7 sm:p-9 border-r border-b border-[#E5E7EB] bg-white space-y-3">
               <span className="text-[11px] font-semibold uppercase tracking-widest text-[#666666]">
                 01 / Problem Statement
               </span>
@@ -140,7 +140,7 @@ export function ProjectDetails() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#215BFF]/25 p-7 space-y-3 bg-[#F8F9FC]">
+            <div className="p-7 sm:p-9 border-r border-b border-[#E5E7EB] bg-[#F8F9FC] space-y-3">
               <span className="text-[11px] font-semibold uppercase tracking-widest text-[#215BFF]">
                 02 / Our Solution
               </span>
@@ -151,22 +151,25 @@ export function ProjectDetails() {
             </div>
           </div>
 
-          {/* Main Features */}
-          <div className="space-y-6">
-            <div className="space-y-2">
+          {/* Main Features — hairline 2x2 editorial grid matching Services */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div className="lg:col-span-4 space-y-3">
               <span className="text-[11px] font-semibold uppercase tracking-widest text-[#215BFF]">
                 Main Features
               </span>
-              <h2 className="text-2xl sm:text-3xl font-semibold text-[#111111]">
-                Core Product Architecture
+              <h2 className="editorial-sub-headline text-[34px] sm:text-[42px]">
+                Core product capabilities.
               </h2>
+              <p className="text-[13px] text-[#666666] leading-relaxed">
+                Structured architecture and user journeys tailored to the project goals.
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 border-t border-l border-[#E5E7EB]">
               {project.mainFeatures.map((feature, idx) => (
                 <div
                   key={feature.title}
-                  className="rounded-2xl border border-[#E5E7EB] p-6 bg-white space-y-2"
+                  className="p-6 sm:p-7 border-r border-b border-[#E5E7EB] bg-white space-y-2"
                 >
                   <span className="text-[11px] font-semibold text-[#215BFF]">
                     0{idx + 1}
@@ -184,7 +187,7 @@ export function ProjectDetails() {
           <InteractiveCaseStudyShowcase project={project} />
 
           {/* User Experience & Project Impact */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-2">
             <div className="lg:col-span-5 rounded-2xl border border-[#E5E7EB] p-7 space-y-3 bg-white">
               <span className="text-[11px] font-semibold uppercase tracking-widest text-[#215BFF]">
                 User Experience
@@ -225,7 +228,7 @@ export function ProjectDetails() {
               </ActionButton>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {relatedProjects.map((rel) => (
                 <Link
                   key={rel.slug}
@@ -256,7 +259,7 @@ export function ProjectDetails() {
 
       {/* Bottom CTA */}
       <section className="py-16 border-t border-[#E5E7EB] bg-[#F8F9FC]/60">
-        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="max-w-[1240px] mx-auto px-7 sm:px-12 lg:px-20 xl:px-28 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <h2 className="editorial-headline text-[38px] sm:text-[48px]">
               Want something similar?

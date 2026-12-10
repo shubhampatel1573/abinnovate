@@ -1,7 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { AnimatedHeadline } from '../components/AnimatedHeadline';
 import { ActionButton } from '../components/Button';
-import { SectionIndicator } from '../components/SectionIndicator';
 import { processData } from '../data/process';
 
 export function Process() {
@@ -17,11 +16,7 @@ export function Process() {
           aria-hidden="true"
         />
 
-        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
-          <div className="flex items-start gap-6 lg:gap-10">
-            <SectionIndicator active="01" className="pt-10 shrink-0" />
-
-            <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
               {/* Left Sticky Column */}
               <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-28">
                 <AnimatedHeadline
@@ -81,8 +76,6 @@ export function Process() {
                   ))}
                 </div>
               </div>
-            </div>
-          </div>
         </div>
       </section>
 

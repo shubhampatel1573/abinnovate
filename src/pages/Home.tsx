@@ -2,7 +2,6 @@ import { AnimatedHeadline } from '../components/AnimatedHeadline';
 import { BlueAsterisk, HeroAbstractVisual, SparkleStar } from '../components/BrandMark';
 import { ActionButton } from '../components/Button';
 import { ProjectCard } from '../components/ProjectCard';
-import { SectionIndicator } from '../components/SectionIndicator';
 import { ServiceItem } from '../components/ServiceItem';
 import { agencyInfo } from '../data/agency';
 import { processData } from '../data/process';
@@ -10,25 +9,18 @@ import { projectsData } from '../data/projects';
 import { servicesData } from '../data/services';
 
 export function Home() {
-  const careerLens = projectsData[0];
-  const praxes = projectsData[1];
-  const wanderlust = projectsData[2];
+  const praxes = projectsData[0];
+  const hireBoost = projectsData[1];
+  const careerLens = projectsData[2];
 
   return (
     <div>
       {/* 01 — HERO SECTION */}
       <section className="relative min-h-[calc(100svh-72px)] lg:min-h-0 flex flex-col justify-between pt-8 sm:pt-12 lg:pt-16 pb-8 sm:pb-12 lg:pb-16 overflow-hidden">
-        <div className="w-full max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12 relative flex-1 flex flex-col justify-between">
-          <div className="flex items-start gap-6 lg:gap-10 my-auto py-4 lg:my-0 lg:py-0">
-            <SectionIndicator active="01" className="pt-16 shrink-0" />
-
-            <div className="flex-1 relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-center">
+        <div className="w-full max-w-[1240px] mx-auto px-7 sm:px-12 lg:px-20 xl:px-28 relative flex-1 flex flex-col justify-between">
+          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-center my-auto py-4 lg:my-0 lg:py-0">
               {/* Left Copy */}
               <div className="lg:col-span-6 space-y-6 sm:space-y-7 z-10">
-                <span className="xl:hidden inline-block text-[11px] font-semibold uppercase tracking-widest text-[#215BFF]">
-                  01 / Digital Studio
-                </span>
-
                 <AnimatedHeadline
                   lines={['Turn', 'your idea', 'into reality.']}
                   className="text-[48px] sm:text-[66px] lg:text-[74px] xl:text-[82px]"
@@ -52,7 +44,6 @@ export function Home() {
               <div className="max-lg:absolute max-lg:-top-8 max-lg:-right-14 max-lg:w-[270px] max-lg:opacity-60 max-lg:pointer-events-none lg:col-span-6">
                 <HeroAbstractVisual />
               </div>
-            </div>
           </div>
 
           {/* Technology / Capabilities Strip */}
@@ -73,16 +64,10 @@ export function Home() {
 
       {/* 02 — SERVICES OVERVIEW */}
       <section className="py-12 sm:py-20 lg:py-24 border-t border-[#E5E7EB]">
-        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="flex items-start gap-6 lg:gap-10">
-            <SectionIndicator active="02" className="pt-4 shrink-0" />
-
-            <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="max-w-[1240px] mx-auto px-7 sm:px-12 lg:px-20 xl:px-28">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
               {/* Left Editorial Intro */}
               <div className="lg:col-span-4 space-y-4 sm:space-y-5 lg:sticky lg:top-28">
-                <span className="xl:hidden inline-block text-[11px] font-semibold uppercase tracking-widest text-[#215BFF]">
-                  02 / Services
-                </span>
                 <AnimatedHeadline
                   as="h2"
                   lines={['Our', 'services.']}
@@ -106,7 +91,6 @@ export function Home() {
                   </div>
                 ))}
               </div>
-            </div>
           </div>
         </div>
       </section>
@@ -116,16 +100,10 @@ export function Home() {
         id="featured-projects"
         className="py-12 sm:py-20 lg:py-24 border-t border-[#E5E7EB] relative overflow-hidden"
       >
-        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="flex items-start gap-6 lg:gap-10">
-            <SectionIndicator active="03" className="pt-4 shrink-0" />
-
-            <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="max-w-[1240px] mx-auto px-7 sm:px-12 lg:px-20 xl:px-28">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               {/* Left Copy */}
               <div className="lg:col-span-4 space-y-4 sm:space-y-5">
-                <span className="xl:hidden inline-block text-[11px] font-semibold uppercase tracking-widest text-[#215BFF]">
-                  03 / Featured Work
-                </span>
                 <AnimatedHeadline
                   as="h2"
                   lines={['Our', 'projects.']}
@@ -141,18 +119,18 @@ export function Home() {
                 </div>
               </div>
 
-              {/* Right Asymmetrical Collage (CareerLens AI + Praxes + Wanderlust Phone) */}
+              {/* Right Asymmetrical Collage (01 Praxes, 02 HireBoost WorkSpace, 03 CareerLens AI) */}
               <div className="lg:col-span-8 relative">
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 items-stretch">
                   <div className="md:col-span-7 flex flex-col gap-4 sm:gap-5">
-                    <ProjectCard project={careerLens} variant="blue" />
                     <ProjectCard project={praxes} variant="dark" />
+                    <ProjectCard project={hireBoost} variant="light-editorial" />
                   </div>
 
                   <div className="md:col-span-5 relative flex items-center">
                     <ProjectCard
-                      project={wanderlust}
-                      variant="phone"
+                      project={careerLens}
+                      variant="tall-blue"
                       className="w-full md:-rotate-1 hover:rotate-0 transition-transform duration-300"
                     />
                     <div className="hidden sm:block absolute -bottom-7 -right-7 pointer-events-none z-0">
@@ -161,27 +139,16 @@ export function Home() {
                   </div>
                 </div>
               </div>
-            </div>
           </div>
         </div>
       </section>
 
       {/* 04 — AGENCY INTRODUCTION (ABOUT SNAPSHOT) */}
       <section className="py-12 sm:py-20 lg:py-24 border-t border-[#E5E7EB] relative overflow-hidden">
-        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="flex items-start gap-6 lg:gap-10">
-            <SectionIndicator
-              active="02"
-              items={['01', '02', '03']}
-              className="pt-4 shrink-0"
-            />
-
-            <div className="flex-1 space-y-8 sm:space-y-12">
+        <div className="max-w-[1240px] mx-auto px-7 sm:px-12 lg:px-20 xl:px-28">
+          <div className="space-y-8 sm:space-y-12">
               {/* Left-aligned on mobile for consistent flow, centered on tablet/desktop */}
               <div className="max-w-2xl md:mx-auto text-left md:text-center space-y-4 sm:space-y-5">
-                <span className="xl:hidden inline-block text-[11px] font-semibold uppercase tracking-widest text-[#215BFF]">
-                  04 / About Us
-                </span>
                 <AnimatedHeadline
                   as="h2"
                   lines={['About AB Innovate.']}
@@ -258,7 +225,6 @@ export function Home() {
                   </div>
                 ))}
               </div>
-            </div>
           </div>
         </div>
       </section>
@@ -270,15 +236,9 @@ export function Home() {
           aria-hidden="true"
         />
 
-        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
-          <div className="flex items-start gap-6 lg:gap-10">
-            <SectionIndicator active="03" className="pt-4 shrink-0" />
-
-            <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="max-w-[1240px] mx-auto px-7 sm:px-12 lg:px-20 xl:px-28 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
               <div className="lg:col-span-5 space-y-4 sm:space-y-5">
-                <span className="xl:hidden inline-block text-[11px] font-semibold uppercase tracking-widest text-[#215BFF]">
-                  05 / Our Process
-                </span>
                 <AnimatedHeadline
                   as="h2"
                   lines={['Our', 'process.']}
@@ -322,14 +282,13 @@ export function Home() {
                   ))}
                 </div>
               </div>
-            </div>
           </div>
         </div>
       </section>
 
       {/* 06 — CONTACT CTA */}
       <section className="py-12 sm:py-24 border-t border-[#E5E7EB]">
-        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="max-w-[1240px] mx-auto px-7 sm:px-12 lg:px-20 xl:px-28">
           <div className="rounded-3xl border border-[#E5E7EB] bg-white p-6 sm:p-12 lg:p-16 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8 relative overflow-hidden">
             <div className="space-y-3 sm:space-y-4 max-w-xl relative z-10">
               <span className="text-[11px] font-semibold uppercase tracking-widest text-[#215BFF]">

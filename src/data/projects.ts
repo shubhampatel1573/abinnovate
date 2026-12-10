@@ -1,5 +1,3 @@
-import wanderlustHero from '../assets/wanderlust-hero.jpg';
-
 export interface ProjectCaseStudy {
   id: string;
   number: string;
@@ -9,9 +7,8 @@ export interface ProjectCaseStudy {
   subtitle: string;
   category: string;
   shortDescription: string;
-  cardTheme: 'blue' | 'dark' | 'phone' | 'light-editorial';
-  heroImage?: string;
-  overview: string;
+  cardTheme: 'dark' | 'light-editorial' | 'blue';
+  overview: string[];
   problemStatement: string;
   ourSolution: string;
   mainFeatures: {
@@ -31,8 +28,177 @@ export interface ProjectCaseStudy {
 
 export const projectsData: ProjectCaseStudy[] = [
   {
-    id: 'careerlens-ai',
+    id: 'praxes',
     number: '01',
+    slug: 'praxes',
+    title: 'Praxes',
+    subtitle: 'Tech & Cultural Festival Registration Platform.',
+    category: 'Event & Registration Platform',
+    shortDescription:
+      'Tech & cultural festival registration platform engineered for rapid event discovery, team signups, and digital pass verification.',
+    cardTheme: 'dark',
+    overview: [
+      'Praxes is a dedicated web platform for a college technical and cultural festival, bringing event schedules, rulebooks, solo/team registrations, and attendee pass workflows into one unified experience.',
+    ],
+    problemStatement:
+      'College festivals often juggle scattered Google Forms, PDF rulebooks, and manual payment spreadsheets, creating confusion for participants and heavy coordination bottlenecks for student organizers.',
+    ourSolution:
+      'We built a bold, dark-contrast event hub with instant track filtering, frictionless team registration flows, and organized organizer verification—giving attendees a modern festival experience from first click to check-in.',
+    mainFeatures: [
+      {
+        title: 'Multi-Track Event Directory',
+        description:
+          'Filter seamlessly across technical competitions, workshops, cultural showcases, and flagship nights.',
+      },
+      {
+        title: 'Solo & Team Registration Flow',
+        description:
+          'Dynamic forms that adapt to individual entries or multi-member squads with instant validation.',
+      },
+      {
+        title: 'Schedule & Venue Timeline',
+        description:
+          'Clear day-by-day timetable so participants never miss overlapping sessions or check-in windows.',
+      },
+      {
+        title: 'Digital Pass & Organizer View',
+        description:
+          'Clean participant confirmation cards paired with structured registration tracking for coordinators.',
+      },
+    ],
+    userExperience:
+      'Designed with high-contrast typography and rapid mobile navigation so students browsing on campus phones can inspect rules, form teams, and register in under two minutes.',
+    technologyStack: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'PostgreSQL', 'Vite'],
+    projectImpact: [
+      'Replaced fragmented form links with a single unified festival identity and registration flow.',
+      'Reduced participant confusion with centralized schedules, eligibility rules, and instant confirmation states.',
+      'Mobile-first architecture built to handle high-concurrency campus registration spikes.',
+    ],
+    previewTabs: [
+      {
+        label: 'Event Catalog',
+        headline: 'Curated Technical & Cultural Tracks',
+        summary:
+          'Browse hackathons, robotics challenges, design sprints, and cultural competitions with clear team rules.',
+        highlights: [
+          'Instant category and day filtering',
+          'Prize pool, team size & venue visibility',
+          'Direct one-click registration entry',
+        ],
+      },
+      {
+        label: 'Team Signup',
+        headline: 'Guided Multi-Member Registration',
+        summary:
+          'Captures team lead, squad members, college IDs, and event selections without clunky multi-page reloads.',
+        highlights: [
+          'Adaptive fields per event team-size limit',
+          'Inline email & phone validation',
+          'Structured summary before final confirmation',
+        ],
+      },
+      {
+        label: 'Festival Schedule',
+        headline: 'Live Day-Wise Agenda & Check-In',
+        summary:
+          'Clean chronological timeline helping attendees plan workshops, prelims, and evening showcases.',
+        highlights: [
+          'Clear room & auditorium tags',
+          'Conflict-free morning/afternoon/evening grouping',
+          'Responsive mobile agenda cards',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'hireboost-workspace',
+    number: '02',
+    slug: 'hireboost-workspace',
+    title: 'HireBoost WorkSpace',
+    accentWord: 'WorkSpace',
+    subtitle: 'Career & Digital Consulting for the USA and Canada Market.',
+    category: 'Career & Digital Consulting',
+    shortDescription:
+      'Full-service career and digital consulting firm specializing in ATS-optimized resume writing, cover letters, LinkedIn optimization, SEO, website development, and IT solutions.',
+    cardTheme: 'light-editorial',
+    overview: [
+      'HireBoost WorkSpace is a full-service career and digital consulting firm specializing in ATS-optimized resume writing, cover letters, and end-to-end IT & digital solutions for the USA and Canada job market. We help professionals, job seekers, startups, and businesses position themselves strategically in today’s competitive landscape.',
+      'Our expertise spans ATS-friendly resumes, executive cover letters, LinkedIn profile optimization, SEO services, website development, and comprehensive IT consulting solutions tailored to North American standards. At HireBoost WorkSpace, we combine industry insights, modern technology, and market-specific best practices to deliver results-driven solutions.',
+      'Whether you are an individual aiming to secure interviews or a business seeking reliable digital and IT support, we provide scalable, ethical, and growth-focused services aligned with your goals. Our mission is simple: to boost careers, strengthen digital presence, and deliver measurable impact with clarity, integrity, and precision.',
+    ],
+    problemStatement:
+      'Job seekers targeting the competitive USA and Canada market often struggle with ATS filtering and inconsistent positioning, while startups and growing businesses lack a unified partner for SEO, web development, and dependable IT consulting.',
+    ourSolution:
+      'We designed and built a clean, conversion-focused digital consulting platform tailored to North American standards—showcasing ATS resume writing, executive cover letters, LinkedIn optimization, SEO, website development, and IT advisory under one cohesive brand experience.',
+    mainFeatures: [
+      {
+        title: 'ATS-Optimized Resumes & Cover Letters',
+        description:
+          'Role-calibrated resume architecture and executive cover letters structured specifically for USA and Canada hiring standards.',
+      },
+      {
+        title: 'LinkedIn Profile Optimization',
+        description:
+          'Strategic headline, summary, and keyword positioning built to improve recruiter visibility and interview callbacks.',
+      },
+      {
+        title: 'SEO & Website Development',
+        description:
+          'Modern responsive websites paired with technical and on-page SEO to strengthen search presence for startups and SMBs.',
+      },
+      {
+        title: 'End-to-End IT Consulting',
+        description:
+          'Scalable, ethical technology advisory and digital support aligned with long-term business growth.',
+      },
+    ],
+    userExperience:
+      'Structured around clarity and trust: visitors can quickly navigate between individual career-acceleration services and business IT & digital solutions without friction, supported by clear service scopes and direct consultation pathways.',
+    technologyStack: ['React', 'TypeScript', 'Tailwind CSS', 'SEO Architecture', 'Node.js'],
+    projectImpact: [
+      'Unified career advisory and B2B digital/IT consulting into a single cohesive web presence tailored to North American standards.',
+      'Clear service segmentation guides both individual job seekers and business decision-makers directly to relevant packages.',
+      'Fast, responsive editorial interface built to reinforce credibility, clarity, and precision.',
+    ],
+    previewTabs: [
+      {
+        label: 'Career Services',
+        headline: 'ATS Resumes, Cover Letters & LinkedIn',
+        summary:
+          'Positioned specifically for professionals and job seekers navigating the USA and Canada hiring landscape.',
+        highlights: [
+          'ATS-compliant formatting & keyword alignment',
+          'Executive cover letter storytelling',
+          'Recruiter-ready LinkedIn profile optimization',
+        ],
+      },
+      {
+        label: 'Digital & SEO',
+        headline: 'Web Development & Search Growth',
+        summary:
+          'Custom web experiences and search engine optimization built to help startups and businesses convert.',
+        highlights: [
+          'Modern responsive brand websites',
+          'Technical & content SEO foundations',
+          'Conversion-oriented service architecture',
+        ],
+      },
+      {
+        label: 'IT Consulting',
+        headline: 'Scalable & Ethical IT Support',
+        summary:
+          'End-to-end digital and IT consulting aligned with North American operational and growth standards.',
+        highlights: [
+          'Tailored technical roadmaps for startups',
+          'Reliable digital operations support',
+          'Growth-focused advisory with measurable clarity',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'careerlens-ai',
+    number: '03',
     slug: 'careerlens-ai',
     title: 'CareerLens AI',
     accentWord: 'AI',
@@ -41,8 +207,9 @@ export const projectsData: ProjectCaseStudy[] = [
     shortDescription:
       'An intelligent platform that analyzes your resume, compares it with job descriptions and prepares you for interviews using Google Gemini API.',
     cardTheme: 'blue',
-    overview:
+    overview: [
       'CareerLens AI is an intelligent career readiness workspace built to help students, job seekers, and early-career engineers bridge the gap between their current resume and target roles through structured AI feedback.',
+    ],
     problemStatement:
       'Candidates frequently apply to roles without clear visibility into skill gaps, ATS keyword alignment, or role-specific interview questions—relying on generic templates instead of actionable, tailored feedback.',
     ourSolution:
@@ -116,253 +283,6 @@ export const projectsData: ProjectCaseStudy[] = [
           'Follow-up probing questions based on your resume',
           'STAR-framework behavioral prompt guidance',
           'Focused practice mode with structured tips',
-        ],
-      },
-    ],
-  },
-  {
-    id: 'praxes',
-    number: '02',
-    slug: 'praxes',
-    title: 'Praxes',
-    subtitle: 'College Technical & Cultural Festival Platform.',
-    category: 'Event & Registration Platform',
-    shortDescription:
-      'Tech & cultural festival registration platform engineered for rapid event discovery, team signups, and digital pass verification.',
-    cardTheme: 'dark',
-    overview:
-      'Praxes is a dedicated web platform for a college technical and cultural festival, bringing event schedules, rulebooks, solo/team registrations, and attendee pass workflows into one unified experience.',
-    problemStatement:
-      'College festivals often juggle scattered Google Forms, PDF rulebooks, and manual payment spreadsheets, creating confusion for participants and heavy coordination bottlenecks for student organizers.',
-    ourSolution:
-      'We built a bold, dark-contrast event hub with instant track filtering, frictionless team registration flows, and organized organizer verification—giving attendees a modern festival experience from first click to check-in.',
-    mainFeatures: [
-      {
-        title: 'Multi-Track Event Directory',
-        description:
-          'Filter seamlessly across technical competitions, workshops, cultural showcases, and flagship nights.',
-      },
-      {
-        title: 'Solo & Team Registration Flow',
-        description:
-          'Dynamic forms that adapt to individual entries or multi-member squads with instant validation.',
-      },
-      {
-        title: 'Schedule & Venue Timeline',
-        description:
-          'Clear day-by-day timetable so participants never miss overlapping sessions or check-in windows.',
-      },
-      {
-        title: 'Digital Pass & Organizer View',
-        description:
-          'Clean participant confirmation cards paired with structured registration tracking for coordinators.',
-      },
-    ],
-    userExperience:
-      'Designed with high-contrast typography and rapid mobile navigation so students browsing on campus phones can inspect rules, form teams, and register in under two minutes.',
-    technologyStack: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'PostgreSQL', 'Vite'],
-    projectImpact: [
-      'Replaced fragmented form links with a single unified festival identity and registration flow.',
-      'Reduced participant confusion with centralized schedules, eligibility rules, and instant confirmation states.',
-      'Mobile-first architecture built to handle high-concurrency campus registration spikes.',
-    ],
-    previewTabs: [
-      {
-        label: 'Event Catalog',
-        headline: 'Curated Technical & Cultural Tracks',
-        summary:
-          'Browse hackathons, robotics challenges, design sprints, and cultural competitions with clear team rules.',
-        highlights: [
-          'Instant category and day filtering',
-          'Prize pool, team size & venue visibility',
-          'Direct one-click registration entry',
-        ],
-      },
-      {
-        label: 'Team Signup',
-        headline: 'Guided Multi-Member Registration',
-        summary:
-          'Captures team lead, squad members, college IDs, and event selections without clunky multi-page reloads.',
-        highlights: [
-          'Adaptive fields per event team-size limit',
-          'Inline email & phone validation',
-          'Structured summary before final confirmation',
-        ],
-      },
-      {
-        label: 'Festival Schedule',
-        headline: 'Live Day-Wise Agenda & Check-In',
-        summary:
-          'Clean chronological timeline helping attendees plan workshops, prelims, and evening showcases.',
-        highlights: [
-          'Clear room & auditorium tags',
-          'Conflict-free morning/afternoon/evening grouping',
-          'Responsive mobile agenda cards',
-        ],
-      },
-    ],
-  },
-  {
-    id: 'wanderlust',
-    number: '03',
-    slug: 'wanderlust',
-    title: 'Wanderlust',
-    subtitle: 'Travel & Accommodation Booking Web Application.',
-    category: 'Travel & Hospitality Product',
-    shortDescription:
-      'Discover your next destination with curated stays, transparent pricing, and an editorial mobile-first booking interface.',
-    cardTheme: 'phone',
-    heroImage: wanderlustHero,
-    overview:
-      'Wanderlust is a full-featured travel and accommodation discovery web application designed to make browsing boutique stays, comparing destinations, and managing listings feel atmospheric and effortless.',
-    problemStatement:
-      'Many accommodation platforms overwhelm travelers with cluttered badges, aggressive popups, and dense tables that bury the visual character of unique stays.',
-    ourSolution:
-      'We crafted an editorial-meets-hospitality booking experience anchored by immersive destination photography, crisp filter controls, interactive map/location context, and a streamlined listing & reservation flow.',
-    mainFeatures: [
-      {
-        title: 'Curated Destination Discovery',
-        description:
-          'Browse stays by vibe—mountains, desert retreats, coastal villas, or architectural city lofts.',
-      },
-      {
-        title: 'Rich Listing Detail Pages',
-        description:
-          'High-resolution imagery, host details, amenities breakdown, and transparent nightly pricing.',
-      },
-      {
-        title: 'Host Listing Management',
-        description:
-          'Clean creation and editing flows empowering property owners to publish stays in minutes.',
-      },
-      {
-        title: 'Mobile-First Booking UX',
-        description:
-          'Thumb-friendly navigation, instant search refinement, and responsive cards across all screen sizes.',
-      },
-    ],
-    userExperience:
-      'Visual hierarchy lets landscape photography breathe while keeping essential booking decisions—dates, guest capacity, price, and verified reviews—immediately legible.',
-    technologyStack: ['React', 'Node.js', 'Express', 'MongoDB', 'Tailwind CSS', 'REST APIs'],
-    projectImpact: [
-      'Elevated stay discovery with clean editorial framing instead of cluttered marketplace noise.',
-      'Delivered end-to-end guest browsing and host listing workflows in one responsive application.',
-      'Consistent typography and spacing across mobile portrait and widescreen desktop views.',
-    ],
-    previewTabs: [
-      {
-        label: 'Explore Stays',
-        headline: 'Atmospheric Destination Feed',
-        summary:
-          'Category-driven browsing with clean photography cards and instant location & price filtering.',
-        highlights: [
-          'Category chips for terrains and stay styles',
-          'High-contrast editorial card typography',
-          'Fast search across cities and regions',
-        ],
-      },
-      {
-        label: 'Stay Details',
-        headline: 'Transparent Breakdown & Reviews',
-        summary:
-          'Presents amenities, host information, location context, and clear pricing without hidden surprises.',
-        highlights: [
-          'Clean amenity icon grid',
-          'Verified guest review section',
-          'Sticky reservation summary panel',
-        ],
-      },
-      {
-        label: 'Host Portal',
-        headline: 'Effortless Property Publishing',
-        summary:
-          'Enables hosts to list new properties, update availability, and refine descriptions cleanly.',
-        highlights: [
-          'Structured listing creation form',
-          'Image preview & category tagging',
-          'Instant listing edit & management controls',
-        ],
-      },
-    ],
-  },
-  {
-    id: 'spotify-clone',
-    number: '04',
-    slug: 'spotify-clone',
-    title: 'Spotify Clone',
-    subtitle: 'Music Streaming UI & Web Application.',
-    category: 'Media & Audio Experience',
-    shortDescription:
-      'A responsive music streaming interface and web audio player engineered for smooth playback, playlist discovery, and tactile UI craft.',
-    cardTheme: 'light-editorial',
-    overview:
-      'Our Spotify Clone reimagines the desktop and mobile music streaming experience as a responsive web player—combining real-time audio controls, curated playlists, and fluid state synchronization.',
-    problemStatement:
-      'Media web apps often lag during rapid track switching or break layout proportions between desktop sidebar views and compact mobile players.',
-    ourSolution:
-      'We engineered a clean component architecture with persistent playback state, interactive seek/volume controls, keyboard-friendly navigation, and responsive grid/rail layouts.',
-    mainFeatures: [
-      {
-        title: 'Persistent Audio Player Bar',
-        description:
-          'Play, pause, skip, scrub progress, and adjust volume seamlessly while browsing playlists.',
-      },
-      {
-        title: 'Curated Playlists & Albums',
-        description:
-          'Editorial grid of featured mixes, recently played collections, and tracklist views.',
-      },
-      {
-        title: 'Instant Track Search & Queue',
-        description:
-          'Filter songs by title or artist and inspect upcoming tracks in the active queue.',
-      },
-      {
-        title: 'Adaptive Desktop & Mobile Shell',
-        description:
-          'Multi-pane desktop navigation collapses gracefully into a compact mobile mini-player.',
-      },
-    ],
-    userExperience:
-      'Snappy micro-interactions on track hover, active equalizer indicators, and uninterrupted playback make exploring music feel immediate and tactile.',
-    technologyStack: ['React', 'TypeScript', 'Web Audio API', 'Tailwind CSS', 'Framer Motion'],
-    projectImpact: [
-      'Demonstrates real-time client state management across sidebar, library grid, and persistent player bar.',
-      'Smooth, responsive layout adapting cleanly from ultrawide monitors to mobile screens.',
-      'Clean, modular audio hook architecture ready for streaming API integration.',
-    ],
-    previewTabs: [
-      {
-        label: 'Browse & Mixes',
-        headline: 'Editorial Album & Playlist Grid',
-        summary:
-          'Quick access to curated mixes, mood collections, and featured releases with hover play triggers.',
-        highlights: [
-          'Instant hover-to-play card controls',
-          'Smooth adaptive column grid',
-          'Active track highlighting across views',
-        ],
-      },
-      {
-        label: 'Active Player',
-        headline: 'Real-Time Scrubbing & Queue State',
-        summary:
-          'Persistent bottom player bar syncing track progress, play/pause state, and next/previous transitions.',
-        highlights: [
-          'Interactive seek bar and duration readout',
-          'Shuffle, repeat, and mute controls',
-          'Zero-glitch state persistence across routes',
-        ],
-      },
-      {
-        label: 'Library & Search',
-        headline: 'Fast Filtering Across Tracks & Artists',
-        summary:
-          'Locate songs, switch playlists, and organize favorite listening sessions with minimal friction.',
-        highlights: [
-          'Instant client-side track search',
-          'Clean track duration and artist metadata',
-          'Responsive mobile mini-player drawer',
         ],
       },
     ],

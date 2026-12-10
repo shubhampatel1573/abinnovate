@@ -1,17 +1,12 @@
 import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 import { AnimatedHeadline } from '../components/AnimatedHeadline';
 import { ContactForm } from '../components/ContactForm';
-import { SectionIndicator } from '../components/SectionIndicator';
 import { agencyInfo } from '../data/agency';
 
 export function Contact() {
   return (
     <section className="pt-10 sm:pt-14 lg:pt-16 pb-20 lg:pb-28 overflow-hidden">
-      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="flex items-start gap-6 lg:gap-10">
-          <SectionIndicator active="01" className="pt-10 shrink-0" />
-
-          <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-start">
+      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-start">
             {/* Left Studio Info */}
             <div className="lg:col-span-5 space-y-8">
               <div className="space-y-4">
@@ -92,8 +87,6 @@ export function Contact() {
             <div className="lg:col-span-7">
               <ContactForm />
             </div>
-          </div>
-        </div>
       </div>
     </section>
   );
